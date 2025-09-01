@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cowry Card - Bus Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #1a2a6c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #fdbb2d;
+        }
+        
+        .balance-container {
+            background: white;
+            color: #1a2a6c;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px auto;
+            width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .balance-amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .card {
+            background: linear-gradient(45deg, #1a2a6c, #2c3e99);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-number {
+            letter-spacing: 3px;
+            font-size: 20px;
+            margin: 20px 0;
+        }
+        
+        .card-holder {
+            margin-bottom: 5px;
+        }
+        
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .payment-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #1a2a6c;
+            box-shadow: 0 0 0 2px rgba(26, 42, 108, 0.2);
+        }
+        
+        .btn {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2c3e99;
+            transform: translateY(-2px);
+        }
+        
+        .transaction-history {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .transaction:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-details {
+            flex: 1;
+        }
+        
+        .transaction-title {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .transaction-date {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        .negative {
+            color: #b21f1f;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .card-details {
+                flex-direction: column;
+            }
+            
+            .card-details div {
+                margin-bottom: 10px;
+            }
+            
+            .balance-amount {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-bus"></i>
+                Cowry Card
+            </div>
+            <p>Seamless Bus Payment Solution</p>
+            
+            <div class="balance-container">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount">₦ 3,450.00</div>
+                <div class="balance-label">Last updated: 5 mins ago</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="card">
+                <div class="card-holder">BORDEN TRANSPORT SERVICES</div>
+                <div class="card-number">● ● ● ●  ● ● ● ●  ● ● ● ●  1 2 3 4</div>
+                <div class="card-details">
+                    <div>
+                        <div class="card-label">Card Holder</div>
+                        <div>ADEBAYO S. ADEDIRAN</div>
+                    </div>
+                    <div>
+                        <div class="card-label">Expires</div>
+                        <div>05/25</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-section">
+                <div class="section-title">Make Payment</div>
+                <div class="form-group">
+                    <label for="route">Select Route</label>
+                    <select id="route">
+                        <option value="">-- Select your route --</option>
+                        <option value="ikeja">Ikeja - Oshodi</option>
+                        <option value="victoria">Victoria Island - Lekki</option>
+                        <option value="apapa">Apapa - Surulere</option>
+                        <option value="agege">Agege - Iyana Ipaja</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Amount (₦)</label>
+                    <input type="number" id="amount" placeholder="Enter amount" value="500">
+                </div>
+                
+                <button class="btn" onclick="processPayment()">
+                    <i class="fas fa-check-circle"></i> Confirm Payment
+                </button>
+            </div>
+            
+            <div class="transaction-history">
+                <div class="section-title">Recent Transactions</div>
+                
+                <div class="transaction">
+                    <div class="transaction-details">
+                        <div class="transaction-title">Ikeja - Oshodi</div>
+                        <div class="transaction-date">Today, 08:45 AM</div>
+                    </div>
+                    <div class="transaction-amount negative">-₦ 500.00</div>
+                </div>
+                
+                <div class="transaction">
+                    <div class="transaction-details">
+                        <div class="transaction-title">Card Top-up</div>
+                        <div class="transaction-date">Yesterday, 05:30 PM</div>
+                    </div>
+                    <div class="transaction-amount">+₦ 5,000.00</div>
+                </div>
+                
+                <div class="transaction">
+                    <div class="transaction-details">
+                        <div class="transaction-title">Victoria Island - Lekki</div>
+                        <div class="transaction-date">Yesterday, 07:15 AM</div>
+                    </div>
+                    <div class="transaction-amount negative">-₦ 700.00</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Cowry Card System. For Borden Transport Services</p>
+            <p>Need help? Contact support: support@cowrycard.com | 01-700-HELP</p>
+        </footer>
+    </div>
+
+    <script>
+        function processPayment() {
+            const route = document.getElementById('route').value;
+            const amount = document.getElementById('amount').value;
+            
+            if (!route) {
+                alert('Please select a route');
+                return;
+            }
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            // Simulate payment processing
+            const balanceElement = document.querySelector('.balance-amount');
+            let balance = parseFloat(balanceElement.textContent.replace('₦', '').replace(',', '').trim());
+            const paymentAmount = parseFloat(amount);
+            
+            if (balance < paymentAmount) {
+                alert('Insufficient balance. Please top up your card.');
+                return;
+            }
+            
+            // Update balance
+            balance -= paymentAmount;
+            balanceElement.textContent = '₦ ' + balance.toLocaleString('en-US', {minimumFractionDigits: 2});
+            
+            // Add to transaction history
+            const transactionHistory = document.querySelector('.transaction-history');
+            const newTransaction = document.createElement('div');
+            newTransaction.className = 'transaction';
+            
+            const routeName = document.querySelector(`#route option[value="${route}"]`).textContent;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const dateString = 'Today, ' + timeString;
+            
+            newTransaction.innerHTML = `
+                <div class="transaction-details">
+                    <div class="transaction-title">${routeName}</div>
+                    <div class="transaction-date">${dateString}</div>
+                </div>
+                <div class="transaction-amount negative">-₦ ${paymentAmount.toFixed(2)}</div>
+            `;
+            
+            transactionHistory.insertBefore(newTransaction, transactionHistory.firstChild.nextSibling);
+            
+            // Show success message
+            alert(`Payment of ₦${paymentAmount.toFixed(2)} for ${routeName} was successful!`);
+            
+            // Reset form
+            document.getElementById('route').value = '';
+            document.getElementById('amount').value = '500';
+        }
+        
+        // Initialize with some routes pre-selected for demo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate balance update
+            setInterval(() => {
+                const balanceElement = document.querySelector('.balance-amount');
+                const lastUpdated = document.querySelector('.balance-label:last-child');
+                
+                const now = new Date();
+                const minutes = now.getMinutes();
+                lastUpdated.textContent = `Last updated: ${minutes} mins ago`;
+            }, 60000);
+        });
+    </script>
+</body>
+</html>
